@@ -1,0 +1,39 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/renderer",
+    "crates/renderer_derive",
+    "crates/app",
+    "crates/specialized_map_macro",
+    "crates/specialized_map"
+]
+
+# Shared dependencies can be defined here and inherited
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["Your Name <your. email@example.com>"]
+license = "MIT"
+
+[workspace.dependencies]
+# Shared dependencies - define versions once
+glam = "0.30.9"
+rayon = "1.11.0"
+itertools = "0.14.0"
+slotmap = "1.0.7"
+obj = "0.10.2"
+rootcause = "0.10.0"
+eframe = "0.33.2"
+rand = "0.10.0-rc.5"
+image = "0.25.9"
+
+# Internal crates
+renderer = { path = "crates/renderer" }
+renderer_derive = { path = "crates/renderer_derive" }
+specialized_map_macro = { path = "crates/specialized_map_macro" }
+specialized_map = { path = "crates/specialized_map" }
+
+# Macro dependencies
+syn = { version = "2.0.111", features = ["full"] }
+quote = "1.0"
+proc-macro2 = "1.0"

@@ -1,0 +1,10 @@
+[package]
+name = "specialized_map"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+specialized_map_macro.workspace = true
+anymap = "0.12.1"
